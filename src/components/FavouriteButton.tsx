@@ -16,12 +16,12 @@ export const FavouriteButton: FC<FavouriteButtonProps> = ({ monster, game }: Fav
 
     const toggleFavourite = (event: MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        const isCurrentMonster = ([id, savedGame] : Favourite) => id === monster.id && savedGame === game
+        const isCurrentMonster = ([id, savedGame]: Favourite) => id === monster.id && savedGame === game;
 
-        const current: Favourite[] = JSON.parse(localStorage.getItem("favourites") ?? "[]");   
-        const exists = current.some(isCurrentMonster)
+        const current: Favourite[] = JSON.parse(localStorage.getItem("favourites") ?? "[]");
+        const exists = current.some(isCurrentMonster);
 
-        const updated: Favourite[] = exists ? current.filter(favourite => !isCurrentMonster(favourite)) : [...current, [monster.id, game]]
+        const updated: Favourite[] = exists ? current.filter((favourite) => !isCurrentMonster(favourite)) : [...current, [monster.id, game]];
 
         localStorage.setItem("favourites", JSON.stringify(updated));
         setFavourites(updated);
