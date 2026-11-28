@@ -14,9 +14,10 @@ interface FavouriteButtonProps {
 export const FavouriteButton: FC<FavouriteButtonProps> = ({ monster, game }: FavouriteButtonProps) => {
     const [favourites, setFavourites] = useState<Favourite[]>(() => JSON.parse(localStorage.getItem("favourites") ?? "[]"));
 
+    const isCurrentMonster = ([id, savedGame]: Favourite) => id === monster.id && savedGame === game;
+
     const toggleFavourite = (event: MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        const isCurrentMonster = ([id, savedGame]: Favourite) => id === monster.id && savedGame === game;
 
         const current: Favourite[] = JSON.parse(localStorage.getItem("favourites") ?? "[]");
         const exists = current.some(isCurrentMonster);
@@ -29,7 +30,7 @@ export const FavouriteButton: FC<FavouriteButtonProps> = ({ monster, game }: Fav
 
     return (
         <button className={styles.button} onClick={toggleFavourite}>
-            {favourites.some(([id, savedGame]: Favourite) => id === monster.id && savedGame === game) ? <BsStarFill className="icon star" /> : <BsStar className="icon star" />}
+            {favourites.some(isCurrentMonster) ? <BsStarFill className="icon star" /> : <BsStar className="icon star" />}
         </button>
     );
 };
