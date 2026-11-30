@@ -1,11 +1,11 @@
 import { type FC } from "react";
 import styles from "@styles/NavBar/Sidenav/Tab.module.css";
 
-import { useCurrentTab, getTabSlug } from "@utils/tabs";
+import { type Tab as TabType, useCurrentTab, getTabSlug } from "@utils/tabs";
 import { Link } from "react-router";
 
 interface TabProps {
-    tabName: string;
+    tabName: TabType;
     openCloseNav: () => void;
 }
 

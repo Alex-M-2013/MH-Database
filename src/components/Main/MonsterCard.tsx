@@ -24,7 +24,7 @@ export const MonsterCard: FC<MonsterCardProps> = ({ monster, game, userSearch = 
     const { species, baseHealth } = monster as OptionalMonsterProps;
 
     if (userSearch !== "") {
-        const matchesSearch = [monster.name, monster.type, species].filter(Boolean).some((field) => removeDashes(field).toLowerCase().includes(userSearch));
+        const matchesSearch = [monster.name, monster.type, species].filter(field => field !== undefined).some((field) => removeDashes(field).toLowerCase().includes(userSearch));
         if (!matchesSearch) return null;
     }
 

@@ -1,5 +1,5 @@
 import { type FC } from "react";
-import { type Game, getIcon } from "@utils/games";
+import { type Game, getIcon, getWeakness } from "@utils/games";
 import { type Monster, type OptionalMonsterProps } from "@utils/monsters";
 
 import styles from "@styles/pages/MonsterPage.module.scss";
@@ -10,7 +10,6 @@ import { fetchMonsters } from "@utils/fetchMonsters";
 import { getTabSlug } from "@utils/tabs";
 import { capitalise } from "@utils/helper";
 
-import { Loader } from "@components/Loader";
 import { BsArrowLeft } from "react-icons/bs";
 
 export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game }) => {
@@ -35,11 +34,12 @@ export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game 
     if (!monster) return <h1>404 (Not Found)</h1>;
 
     const icon = getIcon(monster, gameTab);
+    const elementWeakness = getWeakness(monster);
     const imagesOn: boolean = JSON.parse(localStorage.getItem("imagesOn") ?? "true");
 
     const { description, features, tips, species, signatureMove, baseHealth, ailments } = monster as OptionalMonsterProps;
 
-    const getElementIcon = (name: string) => name.replace("Severe ", "").replace("blight", "");
+    const getElementIcon = (name: string) => capitalise(name.replace("Severe ", "").replace("blight", ""));
 
     return (
         <div style={{ display: "flex", justifyContent: "center" }}>
@@ -86,6 +86,13 @@ export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game 
                     </p>
                 )}
 
+                {elementWeakness && (
+                    <p>
+                        <strong>Recommended elemental attack: </strong>
+                        <img className={styles.element} src={`/assets/icons/Elements/${getElementIcon(elementWeakness)}.png`} alt={capitalise(elementWeakness)} /> {capitalise(elementWeakness)}
+                    </p>
+                )}
+
                 {ailments && ailments.length > 0 && (
                     <>
                         <p style={{ marginBottom: "0" }}>
@@ -94,7 +101,7 @@ export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game 
                         <ul style={{ textAlign: "left" }}>
                             {ailments.map((ailment) => (
                                 <li key={ailment.name}>
-                                    <img className={styles.element} src={`/assets/icons/Elements/${capitalise(getElementIcon(ailment.name))}.png`} alt={capitalise(ailment.name)} onError={(event) => (event.currentTarget.style.display = "none")} /> {capitalise(ailment.name)} {ailment.description && `- ${ailment.description}`}
+                                    <img className={styles.element} src={`/assets/icons/Elements/${getElementIcon(ailment.name)}.png`} alt={capitalise(ailment.name)} onError={(event) => (event.currentTarget.style.display = "none")} /> {capitalise(ailment.name)} {ailment.description && `- ${ailment.description}`}
                                 </li>
                             ))}
                         </ul>
@@ -112,7 +119,7 @@ export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game 
                                 .map((weakness, i) => (
                                     <tr key={`${weakness.name}-${i + 1}`}>
                                         <td>
-                                            <img className={styles.element} src={`/assets/icons/Elements/${capitalise(getElementIcon(weakness.name))}.png`} alt={capitalise(weakness.name)} onError={(event) => (event.currentTarget.style.display = "none")} /> {capitalise(weakness.name)}
+                                            <img className={styles.element} src={`/assets/icons/Elements/${getElementIcon(weakness.name)}.png`} alt={capitalise(weakness.name)} onError={(event) => (event.currentTarget.style.display = "none")} /> {capitalise(weakness.name)}
                                         </td>
                                         <td>
                                             {Array(weakness.value)
