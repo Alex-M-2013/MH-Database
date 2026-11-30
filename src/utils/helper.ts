@@ -1,4 +1,4 @@
-export const removeDashes = (string: string): string => (string).replaceAll("-", " ");
+export const removeDashes = (string: string): string => string.replaceAll("-", " ");
 
 export function capitalise(string: string): string {
     const lowerCaseString: string = removeDashes(string).toLowerCase();

@@ -3,7 +3,7 @@ import { capitalise } from "./helper";
 import { useLocation } from "react-router";
 
 export type OtherTab = "About" | "Settings";
-export type Tab = "Favourites" | Game | OtherTab
+export type Tab = "Favourites" | Game | OtherTab;
 
 export const gameTabs: Game[] = ["Wilds", "Rise/Sunbreak", "World/Iceborne", "MHGU", "MH4U"];
 export const otherTabs: OtherTab[] = ["About", "Settings"];
