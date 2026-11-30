@@ -32,7 +32,7 @@ export const MonsterPage: FC<{ gameTab: Game }> = ({ gameTab }: { gameTab: Game 
         };
     }, [gameTab, id]);
 
-    if (!monster) return <Loader />;
+    if (!monster) return <h1>404 (Not Found)</h1>;
 
     const icon = getIcon(monster, gameTab);
     const imagesOn: boolean = JSON.parse(localStorage.getItem("imagesOn") ?? "true");

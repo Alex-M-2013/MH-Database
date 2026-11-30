@@ -24,5 +24,5 @@ export const useCurrentTab = () => {
     const { pathname } = useLocation();
     const slug = pathname.split("/")[1];
 
-    return allTabs.find((tab) => getTabSlug(tab) === slug) ?? "";
+    return allTabs.find((tab) => getTabSlug(tab) === slug) ?? "404";
 };
